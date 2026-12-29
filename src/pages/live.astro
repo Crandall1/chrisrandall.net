@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const shows = [
+  {
+    date: 'January 9, 2027',
+    title: 'Synthfest 2027, Session 1',
+    venue: 'Stage 33 Live, Bellows Falls, Vermont',
+    details: 'Meet-and-greet 6:00 PM, music 7:00 PM. $10 suggested donation.',
+    url: 'https://stage33live.com/2027/01/synthfest-2027-session-1/',
+  },
+];
+---
+
+<BaseLayout title="Live" description="Chris Randall live: upcoming shows and booking.">
+  <div class="container">
+    <header class="page-header">
+      <h1>Live</h1>
+      <p class="intro">
+        Downtempo IDM, performed live. Based in Bellows Falls, Vermont.
+      </p>
+    </header>
+
+    <section class="live-section">
+      <h2>Upcoming Shows</h2>
+      <ul class="show-list">
+        {shows.map(show => (
+          <li>
+            <p class="show-date">{show.date}</p>
+            <h3><a href={show.url} target="_blank" rel="noopener">{show.title}</a></h3>
+            <p>{show.venue}</p>
+            <p class="text-muted">{show.details}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="live-section">
+      <h2>Booking</h2>
+      <p>Now booking February through May 2027 in New England.</p>
+      <a href="/contact" id="booking-link" class="booking-link">Contact</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const e = 'cr' + '@' + 'chrisrandall.net';
+  const link = document.getElementById('booking-link');
+  link.href = 'mailto:' + e + '?subject=Booking';
+  link.textContent = e;
+</script>
+
+<style>
+  .page-header {
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 1.5rem;
+  }
+
+  .intro {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    max-width: 700px;
+    color: var(--color-text-muted);
+  }
+
+  .live-section {
+    margin-bottom: 4rem;
+    padding-top: 3rem;
+    border-top: 2px solid var(--color-border);
+  }
+
+  .live-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .show-list {
+    list-style: none;
+  }
+
+  .show-list li {
+    margin-bottom: 2.5rem;
+  }
+
+  .show-list p {
+    margin-bottom: 0.25rem;
+  }
+
+  .show-list h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .show-list h3 a,
+  .booking-link {
+    color: var(--color-accent);
+  }
+
+  .show-list h3 a:hover,
+  .booking-link:hover {
+    text-decoration: underline;
+  }
+
+  .show-date {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+</style>
