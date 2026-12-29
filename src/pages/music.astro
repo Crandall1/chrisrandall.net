@@ -1,5 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Newest first. id is the Bandcamp album or track ID.
+const releases = [
+  { date: '2026-02-05', artist: 'Micronaut', title: 'unceremonious', desc: 'Dark, moody modern electronica', type: 'album', id: 1302019628, url: 'https://micronaut.bandcamp.com/album/unceremonious' },
+  { date: '2025-11-04', artist: 'Micronaut', title: 'technocolored - unalbumed micronaut 97 - 10', type: 'album', id: 1162218319, url: 'https://micronaut.bandcamp.com/album/technocolored-unalbumed-micronaut-97-10' },
+  { date: '2024-05-30', artist: 'Chris Randall', title: 'agua fria', type: 'album', id: 464309163, url: 'https://chrisrandall.bandcamp.com/album/agua-fria' },
+  { date: '2023-10-08', artist: 'Chris Randall', title: 'aspecious', type: 'album', id: 2088155857, url: 'https://chrisrandall.bandcamp.com/album/aspecious' },
+  { date: '2021-04-25', artist: 'Chris Randall', title: '52 Weeks: 15/52 defi', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 1044355019, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-15-52-defi' },
+  { date: '2021-04-11', artist: 'Chris Randall', title: '52 Weeks: 14/52 nerves', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 1347438530, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-14-52-nerves' },
+  { date: '2021-04-04', artist: 'Chris Randall', title: '52 Weeks: 13/52 rebuild', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 876616061, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-13-52-rebuild' },
+  { date: '2021-03-27', artist: 'Chris Randall', title: '52 Weeks: 12/52 foresight', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 4158408857, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-12-52-foresight' },
+  { date: '2021-03-20', artist: 'Chris Randall', title: '52 Weeks: 11/52 shelter', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 3593363133, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-11-52-shelter' },
+  { date: '2021-03-13', artist: 'Chris Randall', title: '52 Weeks: 10/52 tower', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 4195709353, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-10-52-tower' },
+  { date: '2021-03-06', artist: 'Chris Randall', title: '52 Weeks: 09/52 alternate', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 2914669741, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-09-52-alternate' },
+  { date: '2021-02-27', artist: 'Chris Randall', title: '52 Weeks: 08/52 configure', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 1493255485, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-08-52-configure' },
+  { date: '2021-02-20', artist: 'Chris Randall', title: '52 Weeks: 07/52 option', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 1995013909, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-07-52-option' },
+  { date: '2021-02-12', artist: 'Chris Randall', title: '52 Weeks: 06/52 liquid', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 3014963023, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-06-52-liquid' },
+  { date: '2021-02-05', artist: 'Chris Randall', title: '52 Weeks: 05/52 windtunnel', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 1687989457, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-05-52-windtunnel' },
+  { date: '2021-01-29', artist: 'Chris Randall', title: '52 Weeks: 04/52 process', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 3308994565, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-04-52-process' },
+  { date: '2021-01-23', artist: 'Chris Randall', title: '52 Weeks: 03/52 export', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 271705587, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-03-52-export' },
+  { date: '2021-01-15', artist: 'Chris Randall', title: '52 Weeks: 02/52 pivot', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 823820997, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-02-52-pivot' },
+  { date: '2021-01-08', artist: 'Chris Randall', title: '52 Weeks: 01/52 technic', desc: 'Jazzy abstract lo-fi electronics', type: 'album', id: 2341851573, url: 'https://chrisrandall.bandcamp.com/album/52-weeks-01-52-technic' },
+  { date: '2020-08-21', artist: 'Chris Randall', title: 'Existential', type: 'album', id: 3996310380, url: 'https://chrisrandall.bandcamp.com/album/existential' },
+  { date: '2020-04-05', artist: 'Chris Randall', title: 'focus', type: 'album', id: 1278145979, url: 'https://chrisrandall.bandcamp.com/album/focus' },
+  { date: '2020-02-15', artist: 'Chris Randall', title: 'buffer circuit', type: 'album', id: 2912047217, url: 'https://chrisrandall.bandcamp.com/album/buffer-circuit' },
+  { date: '2019-10-20', artist: 'Chris Randall', title: 'exo', type: 'album', id: 832077814, url: 'https://chrisrandall.bandcamp.com/album/exo' },
+  { date: '2019-08-21', artist: 'Chris Randall', title: 'compass', type: 'album', id: 3952617193, url: 'https://chrisrandall.bandcamp.com/album/compass' },
+  { date: '2019-05-20', artist: 'Chris Randall', title: 'wait', type: 'album', id: 1481534817, url: 'https://chrisrandall.bandcamp.com/album/wait' },
+  { date: '2018-11-24', artist: 'Chris Randall', title: 'cyclical', type: 'album', id: 3065833852, url: 'https://chrisrandall.bandcamp.com/album/cyclical' },
+  { date: '2018-05-24', artist: 'Chris Randall', title: 'hardfault', type: 'album', id: 1922515788, url: 'https://chrisrandall.bandcamp.com/album/hardfault' },
+  { date: '2017-11-18', artist: 'Chris Randall', title: 'The Grey Between', type: 'album', id: 1323575701, url: 'https://chrisrandall.bandcamp.com/album/the-grey-between' },
+  { date: '2014-06-22', artist: 'Chris Randall', title: 'floats on air', type: 'album', id: 1445303378, url: 'https://chrisrandall.bandcamp.com/album/floats-on-air' },
+  { date: '2013-04-16', artist: 'RT60', title: 'rt60', type: 'album', id: 112191914, url: 'https://rtsixty.bandcamp.com/album/rt60' },
+  { date: '2012-12-28', artist: 'Chris Randall', title: 'electromechanical', type: 'album', id: 2987792878, url: 'https://chrisrandall.bandcamp.com/album/electromechanical' },
+  { date: '2012-08-21', artist: 'Chris Randall', title: 'an existing paradigm', type: 'album', id: 2282433948, url: 'https://chrisrandall.bandcamp.com/album/an-existing-paradigm' },
+  { date: '2011-08-19', artist: 'Micronaut', title: 'particulate', type: 'album', id: 1191405405, url: 'https://micronaut.bandcamp.com/album/particulate' },
+  { date: '2011-03-23', artist: 'Micronaut', title: 'Location/Procedure/Experiment', type: 'album', id: 3589846411, url: 'https://micronaut.bandcamp.com/album/location-procedure-experiment' },
+  { date: '2011-02-20', artist: 'Micronaut', title: 'Live In Los Angeles 2.19.11', type: 'album', id: 1188014940, url: 'https://micronaut.bandcamp.com/album/live-in-los-angeles-21911' },
+  { date: '2011-01-12', artist: 'Micronaut', title: 'Transformer', type: 'album', id: 3532254918, url: 'https://micronaut.bandcamp.com/album/transformer' },
+  { date: '2010-11-15', artist: 'Micronaut', title: 'Study One', type: 'track', id: 2199583049, url: 'https://micronaut.bandcamp.com/track/study-one' },
+  { date: '2010-11-04', artist: 'Micronaut', title: 'Capacitor', type: 'album', id: 1292936456, url: 'https://micronaut.bandcamp.com/album/capacitor' },
+  { date: '2010-07-16', artist: 'Micronaut', title: 'Resistor', type: 'album', id: 3099829836, url: 'https://micronaut.bandcamp.com/album/resistor' },
+  { date: '2008-02-23', artist: 'Micronaut', title: 'Callisto', type: 'album', id: 576300992, url: 'https://micronaut.bandcamp.com/album/callisto' },
+  { date: '2005-06-01', artist: 'Micronaut', title: 'Europa', type: 'album', id: 2950415731, url: 'https://micronaut.bandcamp.com/album/europa' },
+  { date: '2002-06-01', artist: 'Micronaut', title: 'Ganymede', type: 'album', id: 3371030020, url: 'https://micronaut.bandcamp.com/album/ganymede' },
+  { date: '2000-09-15', artist: 'Micronaut', title: 'Io', type: 'album', id: 167978753, url: 'https://micronaut.bandcamp.com/album/io' },
+  { date: '1998-04-01', artist: 'Micronaut', title: 'Micronaut', type: 'album', id: 755064967, url: 'https://micronaut.bandcamp.com/album/micronaut' },
+];
+
+const playerUrl = (type: string, id: number) =>
+  `https://bandcamp.com/EmbeddedPlayer/${type}=${id}/size=large/bgcol=181818/linkcol=4E98FF/tracklist=true/artwork=small/transparent=true/`;
 ---
 
 <BaseLayout title="Music" description="Browse the music catalog of Chris Randall - compositions for film, TV, and advertising.">
@@ -9,18 +60,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </header>
 
     <div class="playlist-grid">
-      <div class="playlist-item">
-        <h2>Micronaut - Unceremonious</h2>
-        <p class="playlist-desc">Dark, moody modern electronica</p>
-        <iframe id="disco-playlist-27593591" name="disco-playlist-27593591" allowfullscreen frameborder="0" class="disco-embed" src="https://chrisrandall.disco.ac/e/p/27593591?download=false&s=USiRfWxyTtL9euA1Y68ebEOoleA%3AlJZD1cGw&artwork=true&color=%234E98FF&theme=dark" width="480" height="395"></iframe>
-        <a href="https://micronaut.bandcamp.com/album/unceremonious" target="_blank" rel="noopener" class="purchase-link">Purchase Album</a>
-      </div>
-      <div class="playlist-item">
-        <h2>Chris Randall - 52 Weeks</h2>
-        <p class="playlist-desc">Jazzy abstract lo-fi electronics</p>
-        <iframe id="disco-playlist-27606875" name="disco-playlist-27606875" allowfullscreen frameborder="0" class="disco-embed" src="https://chrisrandall.disco.ac/e/p/27606875?download=false&s=BfhQP7s5GbJwgV8Zv_XVBdrVD1U%3ANEHccaYZ&artwork=true&color=%234E98FF&theme=dark" width="480" height="395"></iframe>
-        <a href="https://chrisrandall.bandcamp.com/album/52-weeks-01-52-technic" target="_blank" rel="noopener" class="purchase-link">Purchase Album</a>
-      </div>
+      {releases.map((r) => (
+        <div class="playlist-item">
+          <h2>{r.artist} - {r.title}</h2>
+          {r.desc && <p class="playlist-desc">{r.desc}</p>}
+          <iframe class="bandcamp-embed" title={`${r.artist} - ${r.title}`} src={playerUrl(r.type, r.id)} width="480" height="308" frameborder="0" loading="lazy"></iframe>
+          <a href={r.url} target="_blank" rel="noopener" class="purchase-link">{r.type === 'track' ? 'Purchase Track' : 'Purchase Album'}</a>
+        </div>
+      ))}
     </div>
   </div>
 </BaseLayout>
@@ -39,6 +86,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
     justify-items: center;
+    align-items: end;
   }
 
   .playlist-item {
@@ -52,12 +100,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 0.25rem;
+    text-align: center;
   }
 
   .playlist-desc {
     color: var(--color-text-muted);
     font-size: 0.9rem;
     margin-bottom: 1rem;
+  }
+
+  .playlist-item h2 + .bandcamp-embed {
+    margin-top: 0.75rem;
   }
 
   .purchase-link {
@@ -70,7 +123,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     text-decoration: underline;
   }
 
-  .disco-embed {
+  .bandcamp-embed {
     max-width: 100%;
     border-radius: 8px;
   }
