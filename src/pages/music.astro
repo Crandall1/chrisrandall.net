@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 // Newest first. id is the Bandcamp album or track ID; embed is used instead of the Bandcamp player.
 const releases = [
-  { date: '2026-02-05', artist: 'Micronaut', title: 'unceremonious', desc: 'Dark, moody modern electronica', type: 'album', id: 1302019628, url: 'https://micronaut.bandcamp.com/album/unceremonious' },
+  { date: '2026-02-05', artist: 'Micronaut', title: 'unceremonious', type: 'album', id: 1302019628, url: 'https://micronaut.bandcamp.com/album/unceremonious' },
   { date: '2024-05-30', artist: 'Chris Randall', title: 'agua fria', type: 'album', id: 464309163, url: 'https://chrisrandall.bandcamp.com/album/agua-fria' },
   { date: '2023-10-08', artist: 'Chris Randall', title: 'aspecious', type: 'album', id: 2088155857, url: 'https://chrisrandall.bandcamp.com/album/aspecious' },
   { date: '2021-04-25', artist: 'Chris Randall', title: '52 Weeks', type: 'album', embed: 'https://chrisrandall.disco.ac/e/p/27606875?download=false&s=BfhQP7s5GbJwgV8Zv_XVBdrVD1U%3ANEHccaYZ&artwork=true&color=%234E98FF&theme=dark', url: 'https://chrisrandall.bandcamp.com/album/52-weeks-01-52-technic' },
@@ -50,7 +50,6 @@ const playerUrl = (type: string, id?: number) =>
       {releases.map((r) => (
         <div class="playlist-item">
           <h2>{r.artist} - {r.title}</h2>
-          {r.desc && <p class="playlist-desc">{r.desc}</p>}
           <iframe class="player-embed" title={`${r.artist} - ${r.title}`} src={r.embed ?? playerUrl(r.type, r.id)} width="480" height="308" frameborder="0" loading="lazy"></iframe>
           <a href={r.url} target="_blank" rel="noopener" class="purchase-link">{r.type === 'track' ? 'Purchase Track' : 'Purchase Album'}</a>
         </div>
@@ -88,12 +87,6 @@ const playerUrl = (type: string, id?: number) =>
     letter-spacing: 0.05em;
     margin-bottom: 0.25rem;
     text-align: center;
-  }
-
-  .playlist-desc {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
   }
 
   .playlist-item h2 + .player-embed {
